@@ -4,6 +4,7 @@ from pypmml import Model
 from sklearn.metrics import mean_absolute_error
 from sklearn.metrics import accuracy_score
 from utils.accuracy_utils import validate_accuracy_score
+from utils.mae_utils import validate_mean_absolute_error
 
 # Load Predictive Model Markup Language (PMML) model
 model_pmml_path = '../step2_train/step2_2_model.pmml'
@@ -45,3 +46,6 @@ with open('step3_2_accuracy_score.txt', 'w') as file:
 
 # Ensure that the accuracy score meets the minimum required threshold
 validate_accuracy_score(accuracy_score)
+
+# Ensure that the Mean Absolute Error (MAE) stays below the maximum allowed error
+validate_mean_absolute_error(mean_absolute_error)
